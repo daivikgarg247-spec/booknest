@@ -1,51 +1,91 @@
-#  BookNest
+# BookNest 📚
 
-A personalized book recommendation system built using hybrid
-recommendation techniques and presented through a Streamlit web
-application.
+A personalized book recommendation system using hybrid recommendation techniques, presented as a Streamlit web app.
 
----
+## Overview
 
-## Project Overview
+BookNest is built on the **Goodbooks-10k** dataset. It combines content-based and collaborative filtering to recommend ten books based on the one you select.
 
-BookNest is a book recommendation system built using the
-Goodbooks-10k dataset.
+## Features
 
-The project explores multiple recommendation approaches and combines
-content-based filtering with collaborative filtering to generate
-hybrid book recommendations.
-
-The final system is available as an interactive Streamlit web
-application where users can select a book and receive ten recommended
-books.
-
----
+- Select any book and get 10 recommendations
+- Content-based recommendations from metadata and tags
+- Collaborative recommendations from user rating patterns
+- Hybrid scoring that blends both signals
+- Interactive Streamlit interface
 
 ## Recommendation Approach
 
-BookNest uses two recommendation techniques:
-
 ### 1. Content-Based Filtering
-
-Content-based filtering recommends books based on their similarity
-to the selected book using book metadata and tags.
-
-TF-IDF vectorization and cosine similarity are used to calculate
-content similarity.
+Recommends books similar to the selected one using metadata and tags. Uses **TF-IDF vectorization** and **cosine similarity**.
 
 ### 2. Collaborative Filtering
-
-Collaborative filtering identifies books with similar rating
-patterns using the ratings dataset.
-
-A k-nearest-neighbors approach with cosine distance is used for
-item-to-item collaborative recommendation.
+Finds books with similar rating patterns. Uses an item-to-item **k-nearest-neighbors** model with cosine distance.
 
 ### 3. Hybrid Recommendation
+Combines both scores:
 
-The final system combines both recommendation signals.
+```
+Hybrid Score = 0.3 × Content Score + 0.7 × Collaborative Score
+```
 
-```text
-Hybrid Score =
-0.3 × Content Score +
-0.7 × Collaborative Score
+## Tech Stack
+
+- Python
+- Pandas, NumPy
+- Scikit-learn
+- Streamlit
+
+## Project Structure
+
+```
+BookNest/
+├── Notebooks/      # Exploration and analysis
+├── docs/           # Documentation
+├── experiments/    # Model experiments
+├── src/
+│   ├── content_recommender.py
+│   ├── collaborative_recommender.py
+│   └── hybrid_recommender.py
+├── tests/
+│   └── test_recommenders.py
+├── app.py          # Streamlit app
+└── README.md
+```
+
+## Installation
+
+```bash
+git clone https://github.com/daivikgarg247-spec/booknest.git
+cd booknest/BookNest
+pip install -r requirements.txt
+```
+
+## Usage
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL shown in the terminal, pick a book, and view the recommendations.
+
+## Dataset
+
+[Goodbooks-10k](https://github.com/zygmuntz/goodbooks-10k): 10,000 books and about 6 million ratings.
+
+## Testing
+
+```bash
+pytest tests/
+```
+
+## Authors
+
+- Daivik
+- yashi
+
+## Future Improvements
+
+- Add user-based recommendations
+- Add book covers and descriptions in the UI
+- Deploy on Streamlit Community Cloud
